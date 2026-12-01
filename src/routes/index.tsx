@@ -5,6 +5,7 @@ import { Plegable } from "@/components/plegable";
 import { ArchivoAgrupado, ApartadoArchivo } from "@/components/archivo-agrupado";
 import { AyudasNavegacion } from "@/components/ayudas-navegacion";
 import { InvestigacionFas } from "@/components/investigacion-fas";
+import { AulaMalvinasInteractivo } from "@/components/aula-malvinas-interactivo";
 import heroAsset from "@/assets/portada-dagger-marinete.jpg.asset.json";
 import tierraAsset from "@/assets/galeria/IMG_5336.jpeg.asset.json";
 import pilotoAsset from "@/assets/galeria/pilotos.png.asset.json";
@@ -2010,6 +2011,8 @@ function Index() {
           <p className="mx-auto mt-10 max-w-3xl text-center text-sm italic text-muted-foreground">
             Incluye una ilustración en formato historieta, un video pensado para los más chicos, y un PDF con imágenes de aquellos días, como así también estudios de investigación de documentación desclasificada de documentos oficiales de la Guerra de Malvinas.
           </p>
+
+          <AulaMalvinasInteractivo />
         </div>
       </section>
       </div>
