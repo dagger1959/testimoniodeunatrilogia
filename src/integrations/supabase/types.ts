@@ -23,6 +23,7 @@ export type Database = {
           mensaje: string
           nombre: string
         }
+        ComputedFields: never
         Insert: {
           aprobado?: boolean
           ciudad?: string | null
@@ -48,6 +49,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -67,6 +69,7 @@ export type Database = {
           id: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           id?: number
           total?: number
@@ -89,7 +92,7 @@ export type Database = {
         }
         Returns: boolean
       }
-      registrar_visita: { Args: never; Returns: number }
+      registrar_visita: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       app_role: "admin" | "user"
