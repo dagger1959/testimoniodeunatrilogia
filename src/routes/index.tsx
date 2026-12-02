@@ -21,6 +21,7 @@ import libroCodigosAsset from "@/assets/libro-y-codigos-qr.jpg.asset.json";
 import resolucion855Asset from "@/assets/resolucion-855-y-definiciones.png.asset.json";
 import todosFuimosUnoAsset from "@/assets/galeria/todos-fuimos-uno.jpg.asset.json";
 import componentesAeroespacialesAsset from "@/assets/galeria/componentes-aeroespaciales-eica.jpg.asset.json";
+import presentacionAppVideo from "@/assets/presentacion-app-trilogia.mp4.asset.json";
 const heroImg = heroAsset.url;
 const tierraImg = tierraAsset.url;
 const pilotoImg = pilotoAsset.url;
@@ -2880,25 +2881,43 @@ function Index() {
           </div>
 
           <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-[auto_1fr] md:items-center">
-            <div className="mx-auto flex flex-col items-center gap-5">
-              <a
-                href="https://testimoniodeunatrilogia.lovable.app"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Abrir el acceso directo a Testimonio de una Trilogía"
-                className="rounded-sm border-2 border-[var(--celeste)] bg-card p-5 shadow-page outline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--celeste)] md:p-6"
-              >
-                <img
-                  src={qrAcceso}
-                  alt="Código QR para acceder a testimoniodeunatrilogia.lovable.app"
-                  width={540}
-                  height={540}
-                  className="h-auto w-72 max-w-full md:w-80"
-                />
-              </a>
-              <p className="text-center font-mono text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
-                Escaneá con la cámara de tu celular
-              </p>
+            <div className="mx-auto flex flex-col items-center gap-6 sm:flex-row sm:items-start">
+              <div className="flex flex-col items-center gap-4">
+                <a
+                  href="https://testimoniodeunatrilogia.lovable.app"
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label="Abrir el acceso directo a Testimonio de una Trilogía"
+                  className="rounded-sm border-2 border-[var(--celeste)] bg-card p-5 shadow-page outline-offset-4 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--celeste)] md:p-6"
+                >
+                  <img
+                    src={qrAcceso}
+                    alt="Código QR para acceder a testimoniodeunatrilogia.lovable.app"
+                    width={540}
+                    height={540}
+                    className="h-auto w-64 max-w-full md:w-72"
+                  />
+                </a>
+                <p className="text-center font-mono text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
+                  Escaneá con la cámara de tu celular
+                </p>
+              </div>
+
+              <div className="flex flex-col items-center gap-4">
+                <div className="overflow-hidden rounded-sm border-2 border-border bg-black shadow-page">
+                  <video
+                    src={presentacionAppVideo.url}
+                    controls
+                    playsInline
+                    preload="metadata"
+                    aria-label="Video de presentación de Testimonio de una Trilogía"
+                    className="aspect-[9/16] w-56 max-w-full bg-black sm:w-52 md:w-56"
+                  />
+                </div>
+                <p className="text-center font-mono text-xs font-semibold uppercase tracking-[0.18em] text-foreground">
+                  Video de presentación
+                </p>
+              </div>
             </div>
 
             <div className="space-y-6">
