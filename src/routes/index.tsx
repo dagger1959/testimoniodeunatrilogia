@@ -6,6 +6,7 @@ import { ArchivoAgrupado, ApartadoArchivo } from "@/components/archivo-agrupado"
 import { AyudasNavegacion } from "@/components/ayudas-navegacion";
 import { InvestigacionFas } from "@/components/investigacion-fas";
 import { AulaMalvinasInteractivo } from "@/components/aula-malvinas-interactivo";
+import { DifundirHerramientas } from "@/components/difundir-herramientas";
 import heroAsset from "@/assets/portada-dagger-marinete.jpg.asset.json";
 import tierraAsset from "@/assets/galeria/IMG_5336.jpeg.asset.json";
 import pilotoAsset from "@/assets/galeria/pilotos.png.asset.json";
@@ -2949,6 +2950,8 @@ function Index() {
               </a>
             </div>
           </div>
+
+          <DifundirHerramientas qrHref={qrAcceso} videoHref={presentacionAppVideo.url} />
         </div>
       </section>
 
