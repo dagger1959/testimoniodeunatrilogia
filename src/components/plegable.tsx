@@ -1,32 +1,19 @@
-import { useId, useState, type ReactNode } from "react";
+import { useContext, type ReactNode } from "react";
+import { ChevronDown } from "lucide-react";
+import { DentroDeApartado } from "@/components/archivo-agrupado";
 
 /** Muestra el comienzo del texto y un botón "Leer completo". El texto íntegro siempre está en la página. */
-export function Plegable({ children, alto = "26rem" }: { children: ReactNode; alto?: string }) {
-  const [abierto, setAbierto] = useState(false);
-  const id = useId();
+export function Plegable({ children, alto = "26rem", titulo = "Leer completo" }: { children: ReactNode; alto?: string; titulo?: string }) {
+  const dentro = useContext(DentroDeApartado);
+  // Kept in the public props for existing callers; no clipping of historical images.
+  void alto;
+  if (dentro) return <>{children}</>;
   return (
-    <div>
-      <div
-        id={id}
-        className="relative overflow-hidden"
-        style={abierto ? undefined : { maxHeight: alto }}
-      >
-        {children}
-        {!abierto && (
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent" />
-        )}
-      </div>
-      <div className="mt-6 flex justify-center">
-        <button
-          type="button"
-          aria-expanded={abierto}
-          aria-controls={id}
-          onClick={() => setAbierto((v) => !v)}
-          className="border-2 border-foreground bg-foreground px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-background transition-colors hover:bg-foreground/85"
-        >
-          {abierto ? "Plegar texto" : "Leer completo"}
-        </button>
-      </div>
-    </div>
+    <details className="group/escrito border-y border-border">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium [&::-webkit-details-marker]:hidden">
+        {titulo} <ChevronDown aria-hidden className="size-5 text-celeste group-open/escrito:rotate-180" />
+      </summary>
+      <div className="py-6">{children}</div>
+    </details>
   );
 }

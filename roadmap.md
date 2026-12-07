@@ -1,5 +1,13 @@
 # Roadmap
 
+## Copia: Archivo educativo · Propuesta de diseño
+- [x] Acercar portada, fotografía completa y tres accesos principales sin mover escritos.
+- [x] Priorizar Aula en menú accesible y añadir consulta local por títulos.
+- [x] Unificar apertura de escritos y conservar navegación profunda.
+- [x] Ofrecer lectura clara/oscura y mejorar epígrafes.
+- [x] Añadir accesos del Aula y retorno arriba por distancia fija.
+- [x] Comprobar conservación, pruebas funcionales y escritorio/tablet/móvil; guardar sin publicar ni aceptar.
+
 - [x] Apply the requested reading order, preserving all historical content and resources.
 - [x] Group remaining writings into expandable entries and verify direct navigation on desktop/mobile.
 

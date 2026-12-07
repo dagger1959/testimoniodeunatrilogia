@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
-import { Menu, X, Wrench, Wind, BookOpen, Shapes, Download } from "lucide-react";
+import { useEffect, useState, type ReactNode } from "react";
+import { Wrench, Wind, BookOpen, Shapes, Download, FileText, ArrowRight, GraduationCap, Map, Play, Search } from "lucide-react";
 import { Plegable } from "@/components/plegable";
 import { ArchivoAgrupado, ApartadoArchivo } from "@/components/archivo-agrupado";
+import { NavegacionArchivo } from "@/components/navegacion-archivo";
 import { AyudasNavegacion } from "@/components/ayudas-navegacion";
 import { InvestigacionFas } from "@/components/investigacion-fas";
 import { AulaMalvinasInteractivo } from "@/components/aula-malvinas-interactivo";
@@ -83,10 +84,11 @@ export const Route = createFileRoute("/")({
 });
 
 const GRUPOS_MENU: { titulo: string; items: [string, string][] }[] = [
+  { titulo: "Aprender", items: [["aula-malvinas", "Aula Malvinas"], ["dossier", "Dossier escolar"]] },
   { titulo: "Leer", items: [["san-julian", "Sacrificio en tierra"], ["explorar-archivo", "Explorar el archivo"], ["critica", "Reseña crítica"], ["palabras-del-autor", "Palabras del autor"], ["investigacion-fas", "Trabajo de investigación"], ["fas-1982", "¿Qué fue la FAS?"], ["trilogia", "La Trilogía"], ["escuadrones", "Escuadrones"], ["bases", "Bases"], ["misiones", "Misiones"], ["doctrina-eica", "Conflicto bélico · Res. 855"]] },
   { titulo: "Ver", items: [["archivo-audiovisual", "Videos"], ["galeria", "Fotos"]] },
   { titulo: "Consultar", items: [["archivo", "Archivo"], ["antecedentes-fas", "Antecedentes de la FAS"], ["reconocimiento", "Reconocimiento"], ["el-libro", "El Libro"], ["el-autor", "El Autor"]] },
-  { titulo: "Aprender", items: [["aula-malvinas", "Aula Malvinas"], ["dossier", "Dossier escolar"]] },
+
 ];
 
 const PUERTAS: [string, string, string][] = [
@@ -117,9 +119,9 @@ function EnlaceDescarga({ href, archivo, nombre }: { href: string; archivo: stri
   );
 }
 
-function EjeAula({ numero, titulo, descripcion, icono, children }: { numero: string; titulo: string; descripcion: string; icono: ReactNode; children: ReactNode }) {
+function EjeAula({ id, numero, titulo, descripcion, icono, children }: { id: string; numero: string; titulo: string; descripcion: string; icono: ReactNode; children: ReactNode }) {
   return (
-    <article className="flex flex-col border border-border bg-card p-6 shadow-page md:p-8">
+    <article id={id} className="flex flex-col border-t-2 border-border py-6 md:py-8">
       <div className="flex items-start gap-4">
         <span className="flex size-12 shrink-0 items-center justify-center border border-border bg-muted/40 text-[var(--bronce)]">{icono}</span>
         <div>
@@ -134,59 +136,26 @@ function EjeAula({ numero, titulo, descripcion, icono, children }: { numero: str
 }
 
 function Index() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [modo, setModo] = useState<"claro" | "oscuro">("claro");
+  useEffect(() => {
+    try { if (localStorage.getItem("archivo-lectura") === "oscuro") setModo("oscuro"); } catch { /* Storage can be unavailable. */ }
+  }, []);
+  const cambiarModo = () => {
+    const siguiente = modo === "claro" ? "oscuro" : "claro";
+    setModo(siguiente);
+    try { localStorage.setItem("archivo-lectura", siguiente); } catch { /* Keep the current session usable. */ }
+  };
 
   return (
-    <div className="archive-legacy-theme min-h-screen bg-background text-foreground paper-texture">
+    <div data-archivo-contenido className={`archive-legacy-theme min-h-screen bg-background text-foreground ${modo === "claro" ? "lectura-clara" : ""}`}>
       <AyudasNavegacion />
       {/* NAVEGACIÓN DOCUMENTAL */}
-      <header className="sticky inset-x-0 top-0 z-50 border-b border-border bg-background/95 backdrop-blur">
-        <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-4 px-6 md:px-12">
-          <a href="#inicio" className="font-mono text-[10px] uppercase tracking-[0.2em] text-foreground">
-            Fuerza Aérea Sur · 1982
-          </a>
-          <div className="relative">
-            <Button
-              type="button"
-              variant="outline"
-              aria-expanded={mobileMenuOpen}
-              aria-controls="menu-secciones"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              className="h-12 gap-2.5 rounded-none border-2 border-foreground bg-foreground px-5 font-mono text-sm font-semibold uppercase tracking-[0.2em] text-background shadow-page hover:bg-foreground/85 hover:text-background [&_svg]:size-5"
-            >
-              {mobileMenuOpen ? <X aria-hidden /> : <Menu aria-hidden />}
-              Menú
-            </Button>
-            {mobileMenuOpen && (
-              <nav id="menu-secciones" aria-label="Secciones principales" className="absolute right-0 top-[4.25rem] z-50 max-h-[calc(100svh-5.5rem)] w-72 overflow-y-auto border-2 border-border bg-background p-3 shadow-page">
-                {GRUPOS_MENU.map((g) => (
-                  <div key={g.titulo} className="mb-2 border-b border-border pb-2">
-                    <p className="px-3 pt-2 pb-1 font-mono text-[10px] font-semibold uppercase tracking-[0.3em] text-[var(--rojo)]">{g.titulo}</p>
-                    {g.items.map(([id, label]) => (
-                      <a key={id} href={`#${id}`} onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2 font-mono text-xs uppercase tracking-[0.12em] hover:bg-muted">
-                        {label}
-                      </a>
-                    ))}
-                  </div>
-                ))}
-                <div className="mt-2 border-t border-border pt-2">
-                  <a href="#colaborar" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">Colaborar</a>
-                  <a href="#difundir" onClick={() => setMobileMenuOpen(false)} className="block px-3 py-2.5 font-mono text-[11px] uppercase tracking-[0.12em] text-muted-foreground">Difundir</a>
-                </div>
-              </nav>
-            )}
-          </div>
-        </div>
-      </header>
+      <NavegacionArchivo grupos={GRUPOS_MENU} modo={modo} cambiarModo={cambiarModo} />
 
       {/* HERO */}
-      <section id="inicio" className="relative isolate w-full overflow-hidden bg-black">
-        {/* Vignette sutil de fondo */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(30,45,60,0.55)_0%,transparent_60%)]" />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/50" />
-
-        <div className="relative z-10 mx-auto w-full max-w-5xl px-6 pt-20 pb-16 text-center md:px-12 md:pt-28 md:pb-24">
-          <div className="mb-5 inline-flex items-center gap-3">
+      <section id="inicio" className="portada-documental relative isolate w-full bg-background text-foreground">
+        <div className="relative z-10 mx-auto w-full max-w-5xl px-5 pt-8 pb-8 text-center md:px-10 md:pt-10 md:pb-10">
+          <div className="mb-3 inline-flex items-center gap-3">
             <span className="h-px w-8 bg-[var(--rojo)]" />
             <span className="font-mono text-[11px] font-medium uppercase tracking-[0.35em] text-[var(--celeste)] md:text-xs">
               Malvinas 1982
@@ -194,37 +163,42 @@ function Index() {
             <span className="h-px w-8 bg-[var(--rojo)]" />
           </div>
 
-          <h1 className="font-display text-[1.65rem] font-light uppercase leading-[1.12] tracking-[0.02em] text-white text-balance sm:text-3xl md:text-5xl lg:text-6xl">
+          <h1 className="font-display text-2xl font-normal uppercase leading-tight text-foreground text-balance md:text-3xl lg:text-4xl">
             La guerra aérea también se libró desde el continente
           </h1>
 
-          <div className="mx-auto mt-5 flex max-w-xl items-center justify-center gap-3 text-white/80 md:mt-6">
-            <span className="h-px flex-1 bg-white/30" />
+          <div className="mx-auto mt-3 flex max-w-xl items-center justify-center gap-3 text-foreground">
+            <span className="h-px flex-1 bg-border" />
             <span className="font-mono text-xs uppercase tracking-[0.25em] text-[var(--celeste)] md:text-sm">
               Avión · Piloto · Personal de Tierra
             </span>
-            <span className="h-px flex-1 bg-white/30" />
+            <span className="h-px flex-1 bg-border" />
           </div>
 
-          <h2 className="mt-5 font-display text-2xl font-light italic text-white md:mt-7 md:text-4xl lg:text-5xl">
+          <h2 className="mt-3 font-display text-4xl font-medium leading-tight text-foreground text-balance md:text-5xl lg:text-6xl">
             Testimonio de una Trilogía
           </h2>
 
-          <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-white/85 md:text-lg">
+          <p className="mx-auto mt-3 max-w-2xl text-base leading-relaxed text-muted-foreground">
             Una obra documental y vivencial sobre la Fuerza Aérea Sur y los Escuadrones Aeromóviles de Guerra — probados en combate real.
           </p>
 
-          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.2em] text-white/70">
+          <p className="mt-3 text-sm text-muted-foreground">
             Acceso libre y gratuito · Divulgación histórica
           </p>
 
-          <p className="mt-8 font-mono text-[10px] uppercase tracking-[0.25em] text-white/60">
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
             Pers. Civil Técnico Profesional FAA · VGM José Luis Martínez
           </p>
 
+          <nav aria-label="Accesos destacados" className="mx-auto mt-5 flex max-w-3xl flex-wrap justify-center gap-2 md:gap-3">
+            <Button asChild className="min-h-12 rounded-sm bg-foreground px-4 text-background hover:bg-foreground/90"><a href="#aula-malvinas"><GraduationCap aria-hidden /> Aula Malvinas</a></Button>
+            <Button asChild variant="outline" className="min-h-12 rounded-sm border-border bg-card px-4 text-foreground hover:bg-muted"><a href="#archivo"><FileText aria-hidden /> Explorar documentos</a></Button>
+            <Button asChild variant="outline" className="min-h-12 rounded-sm border-border bg-card px-4 text-foreground hover:bg-muted"><a href={trilogiaPdf.url} target="_blank" rel="noopener noreferrer"><BookOpen aria-hidden /> Leer el libro</a></Button>
+          </nav>
           {/* Fotografía completa, enmarcada y sin recortes */}
-          <figure className="mx-auto mt-12 w-full max-w-4xl">
-            <div className="overflow-hidden rounded-sm border border-white/20 bg-black p-2 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.9)] md:p-3">
+          <figure className="mx-auto mt-5 w-full max-w-2xl">
+            <div className="rounded-sm border border-border bg-card p-2 shadow-page">
               <img
                 src={heroImg}
                 alt="M-5 Dagger La Marinete cargado con bombas, con los distintivos de la Fuerza Aérea Sur y del II Escuadrón Aeromóvil, BAM San Julián, 1982"
@@ -234,7 +208,7 @@ function Index() {
                 fetchPriority="high"
               />
             </div>
-            <figcaption className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-white/60 md:text-[11px]">
+            <figcaption className="mt-3 text-sm text-muted-foreground">
               M-5 Dagger "La Marinete" · BAM San Julián · 1982
             </figcaption>
           </figure>
@@ -266,7 +240,7 @@ function Index() {
 
       {/* PALABRAS DEL AUTOR */}
       <section id="palabras-del-autor" className="bg-muted px-6 py-16 md:px-12 md:py-24">
-      <Plegable>
+      <Plegable titulo="Palabras del autor — UN APORTE A LA MEMORIA (1982)">
         <div className="mx-auto max-w-6xl">
           <div className="mb-10 text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
@@ -824,8 +798,8 @@ function Index() {
       <ApartadoArchivo titulo="Archivo Documental — Antecedentes de la Fuerza Aérea Sur">
 {/* ARCHIVO DOCUMENTAL */}
       <div id="archivo">
-      <section className="px-6 pt-24 md:px-12 md:pt-32">
-          <div className="mb-14 text-center">
+      <section className="px-6 pt-10 md:px-12 md:pt-12">
+          <div className="mb-6 text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground">Descargas · Documentos · Investigación</p>
             <h2 className="mt-4 font-display text-4xl font-light italic md:text-6xl">Archivo Documental</h2>
           </div>
@@ -1852,8 +1826,26 @@ function Index() {
             <h2 className="mt-4 font-display text-4xl font-light italic md:text-6xl">Aula Malvinas</h2>
           </div>
       </section>
+      <nav aria-label="Recorridos del Aula" className="mx-auto grid max-w-6xl gap-6 px-6 pb-8 md:grid-cols-3 md:px-12">
+        <div className="border-t-2 border-celeste pt-4">
+          <h3 className="flex items-center gap-2 font-display text-2xl"><Shapes aria-hidden className="size-5 text-celeste" /> Primeros pasos</h3>
+          <a href="#aula-primeros-pasos" className="mt-3 flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">Historieta y video para chicos <ArrowRight aria-hidden className="size-4" /></a>
+        </div>
+        <div className="border-t-2 border-celeste pt-4">
+          <h3 className="flex items-center gap-2 font-display text-2xl"><GraduationCap aria-hidden className="size-5 text-celeste" /> Estudiantes</h3>
+          <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+            <a href="#aula-preguntas" className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4"><Search aria-hidden className="size-4" />25 preguntas</a>
+            <a href="#aula-mapa" className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4"><Map aria-hidden className="size-4" />Mapas</a>
+            <a href="#juego-malvinas" className="inline-flex min-h-11 items-center gap-2 text-sm underline underline-offset-4"><Play aria-hidden className="size-4" />Evaluación</a>
+          </div>
+        </div>
+        <div className="border-t-2 border-celeste pt-4">
+          <h3 className="flex items-center gap-2 font-display text-2xl"><BookOpen aria-hidden className="size-5 text-celeste" /> Docentes</h3>
+          <a href="#aula-docentes" className="mt-3 flex min-h-11 items-center gap-2 text-sm underline underline-offset-4">Dossier y material de lectura <ArrowRight aria-hidden className="size-4" /></a>
+        </div>
+      </nav>
       {/* DOSSIER ESCOLAR */}
-      <section id="dossier" className="border-y border-border bg-muted/20 px-6 py-20 md:px-12 md:py-28">
+      <section id="dossier" className="border-y border-border bg-muted/20 px-6 py-8 md:px-12 md:py-10">
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground">Material educativo</p>
@@ -1908,6 +1900,7 @@ function Index() {
 
           <div className="mt-14 grid gap-6 md:grid-cols-2">
             <EjeAula
+              id="aula-personal-tecnico"
               numero="Eje 1"
               titulo="El personal técnico en tierra"
               descripcion="Documentos que explican el rol del personal de mantenimiento, armamento y logística que hizo posible cada salida de combate desde el continente."
@@ -1919,6 +1912,7 @@ function Index() {
             </EjeAula>
 
             <EjeAula
+              id="aula-patagonia"
               numero="Eje 2"
               titulo="La Patagonia en condiciones extremas"
               descripcion="Registros e imágenes de aquellos días: vientos de 60 km/h, 19 grados bajo cero y trabajo a la intemperie en las bases del sur."
@@ -1929,6 +1923,7 @@ function Index() {
             </EjeAula>
 
             <EjeAula
+              id="aula-docentes"
               numero="Eje 3"
               titulo="Lectura y debate en el aula"
               descripcion="Propuestas didácticas para docentes y estudiantes: guías de lectura, cuadernillos y materiales para trabajar la gesta en clase."
@@ -1941,6 +1936,7 @@ function Index() {
             </EjeAula>
 
             <EjeAula
+              id="aula-primeros-pasos"
               numero="Eje 4"
               titulo="Para los más chicos"
               descripcion="Una historieta ilustrada y un video pensados para acercar la historia de Malvinas a los más chicos."
@@ -1963,7 +1959,7 @@ function Index() {
           </div>
 
           {/* DESPLIEGUE TERRITORIAL Y LOGÍSTICA CONTINENTAL */}
-          <div className="mt-16 border border-border bg-card p-6 shadow-page md:p-10">
+          <div id="aula-mapa" className="mt-10 border-y border-border py-8 md:py-10">
             <p className="font-mono text-[10px] uppercase tracking-[0.4em] text-[var(--bronce)]">
               Material educativo
             </p>
@@ -2065,7 +2061,7 @@ function Index() {
 
       {/* CRÍTICA LITERARIA Y ANÁLISIS HISTÓRICO */}
       <section id="critica" className="border-y border-border bg-card px-6 py-20 md:px-12 md:py-28">
-      <Plegable>
+      <Plegable titulo="Reseña crítica del libro — Crítica Literaria y Análisis Histórico">
         <div className="mx-auto max-w-4xl">
           <p className="text-center font-mono text-[10px] uppercase tracking-[0.4em] text-muted-foreground">
             Reseña crítica del libro

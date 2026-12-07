@@ -26,6 +26,10 @@
   --color-ocre: var(--ocre);
   --color-bronce: var(--bronce);
   --color-rojo: var(--rojo);
+  --color-ring: var(--celeste);
+  --color-input: var(--border);
+  --color-popover: var(--background);
+  --color-popover-foreground: var(--foreground);
 
   --shadow-elegant: 0 30px 80px -30px oklch(0.15 0.02 240 / 0.5);
   --shadow-page: 0 40px 100px -40px oklch(0.1 0.02 240 / 0.6);
@@ -49,6 +53,7 @@
   --ocre: oklch(0.62 0.11 65);
   --bronce: oklch(0.45 0.06 55);
   --rojo: oklch(0.55 0.18 25);
+  --media-label: oklch(0.97 0.002 240);
 
   --radius: 0.25rem;
 }
@@ -63,7 +68,7 @@
   }
   html { scroll-behavior: smooth; }
   [id] { scroll-margin-top: 5rem; }
-  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: -0.01em; }
+  h1, h2, h3, h4 { font-family: var(--font-display); letter-spacing: 0; }
 }
 
 @utility text-balance { text-wrap: balance; }
@@ -118,4 +123,58 @@
 .archive-legacy-theme summary:focus-visible {
   outline: 2px solid var(--color-celeste);
   outline-offset: 3px;
+}
+
+.archive-legacy-theme.lectura-clara {
+  --background: oklch(0.98 0.002 240);
+  --foreground: oklch(0.23 0.012 240);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.35 0.04 240);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.92 0.02 230);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.94 0.004 240);
+  --muted-foreground: oklch(0.44 0.015 240);
+  --accent: oklch(0.91 0.024 230);
+  --accent-foreground: var(--foreground);
+  --border: oklch(0.8 0.009 240);
+  --celeste: oklch(0.45 0.075 230);
+  --ocre: oklch(0.44 0.08 65);
+  --bronce: oklch(0.44 0.055 65);
+  --rojo: oklch(0.47 0.14 25);
+  background-image: none;
+}
+
+.portada-documental {
+  --background: oklch(0.13 0.003 240);
+  --foreground: oklch(0.97 0.002 240);
+  --card: oklch(0.19 0.004 240);
+  --muted: oklch(0.25 0.005 240);
+  --muted-foreground: oklch(0.8 0.006 240);
+  --border: oklch(0.4 0.008 240);
+  --celeste: oklch(0.78 0.065 230);
+  --rojo: oklch(0.66 0.15 25);
+}
+
+/* Legible documentary captions without rewriting the original words. */
+.archive-legacy-theme figcaption {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.archive-legacy-theme p.font-mono {
+  font-size: max(0.75rem, 1em);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.archive-legacy-theme h3.font-display { letter-spacing: 0; }
+#galeria button > div:last-child { color: var(--media-label); }
+#galeria [role="dialog"] { --background: var(--media-label); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

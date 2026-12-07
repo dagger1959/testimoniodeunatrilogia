@@ -1,36 +1,11 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { createContext, type ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
+
+export const DentroDeApartado = createContext(false);
 
 /** Keeps the original content mounted and reveals nested sections for direct links. */
 export function ArchivoAgrupado({ children }: { children: ReactNode }) {
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const revelar = () => {
-      let id: string;
-      try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
-      const target = document.getElementById(id);
-      if (!target || !ref.current?.contains(target)) return;
-      let parent: HTMLElement | null = target;
-      while (parent && parent !== ref.current) {
-        if (parent instanceof HTMLDetailsElement) parent.open = true;
-        parent = parent.parentElement;
-      }
-      requestAnimationFrame(() => target.scrollIntoView({ block: "start", behavior: "instant" }));
-    };
-    const onClick = (event: MouseEvent) => {
-      if (!(event.target instanceof Element)) return;
-      const anchor = event.target.closest('a[href^="#"]');
-      if (anchor) requestAnimationFrame(revelar);
-    };
-    revelar();
-    window.addEventListener("hashchange", revelar);
-    document.addEventListener("click", onClick);
-    return () => {
-      window.removeEventListener("hashchange", revelar);
-      document.removeEventListener("click", onClick);
-    };
-  }, []);
-  return <div ref={ref}>{children}</div>;
+  return <div>{children}</div>;
 }
 
 export function ApartadoArchivo({ titulo, children }: { titulo: string; children: ReactNode }) {
@@ -40,7 +15,7 @@ export function ApartadoArchivo({ titulo, children }: { titulo: string; children
         <span className="font-display text-xl leading-snug md:text-2xl">{titulo}</span>
         <ChevronDown aria-hidden className="size-5 shrink-0 text-celeste group-open/apartado:rotate-180" />
       </summary>
-      <div>{children}</div>
+      <DentroDeApartado.Provider value={true}><div>{children}</div></DentroDeApartado.Provider>
     </details>
   );
 }
